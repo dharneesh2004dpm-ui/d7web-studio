@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", "Noto Sans Tamil", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Lora", "Noto Sans Tamil", Georgia, Cambria, "Times New Roman", serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+  }
+
+  html[lang="ta"] .font-editorial {
+    font-family: "Noto Sans Tamil", "Lora", Georgia, serif;
+    letter-spacing: -0.005em;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+/* 01 D7 Cafe — Vintage European Espresso Bar */
+.font-cafe-serif {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+/* 02 D7 Gym — Editorial Athletic Club */
+.font-gym-display {
+  font-family: "Oswald", "Barlow Condensed", sans-serif;
+}
+
+/* 03 D7 Academy — Classic Academic Portal */
+.font-academy-serif {
+  font-family: "Merriweather", Georgia, serif;
+}
+.font-academy-sans {
+  font-family: "Source Sans 3", "Inter", sans-serif;
+}
+
+/* 04 D7 Clinic — Calm Scandinavian Medical */
+.font-clinic-serif {
+  font-family: "DM Serif Display", Georgia, serif;
+}
+.font-clinic-sans {
+  font-family: "DM Sans", "Inter", sans-serif;
+}
+
+/* 05 D7 Interiors — Architectural Digest */
+.font-interiors-serif {
+  font-family: "Playfair Display", Georgia, serif;
+}
+.font-interiors-sans {
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+}
+
+/* 06 D7 Store — Boutique Artisan Patisserie */
+.font-store-serif {
+  font-family: "Fraunces", Georgia, serif;
+}
+
+/* 07 D7 Mart — Clean Modern Indian Supermarket */
+.font-mart-sans {
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+}
+
+/* 08 D7 Studio — Fine-Art Photography Gallery */
+.font-studio-serif {
+  font-family: "Bodoni Moda", Georgia, serif;
+}
+
+/* 09 D7 Auto — Precision Automotive Service Center */
+.font-auto-display {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+}
+
+/* Subtle custom horizontal scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
