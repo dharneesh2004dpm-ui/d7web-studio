@@ -165,6 +165,34 @@ export const TRANSLATIONS = {
       cta: 'Message on WhatsApp',
       copyrightNote: 'Demo portfolio prepared by D7Web Studio.',
     },
+    services: {
+      eyebrow: 'What We Build',
+      heading: 'Everything a local business needs online.',
+      items: [
+        { title: 'Mobile-First Design', desc: 'Built cleanly for phone screens first so customers read prices and call without zooming.' },
+        { title: 'Direct WhatsApp Flows', desc: 'Order lists, trial bookings, and slot enquiries arrive pre-filled directly in your WhatsApp.' },
+        { title: 'Custom Brand Look', desc: 'No cookie-cutter templates — every cafe, clinic, gym, or store gets its own distinct voice.' },
+      ],
+    },
+    pricing: {
+      eyebrow: 'Sample Pricing',
+      heading: 'Straightforward one-time packages.',
+      note: 'Sample starting rates for demonstration — final quotes depend on pages & features.',
+      tiers: [
+        { name: 'Starter', price: '₹5,000', best: 'Single-page site', points: ['Mobile-first layout', 'WhatsApp enquiry button', 'Google Maps & hours'] },
+        { name: 'Business', price: '₹9,500', best: 'Most Popular', featured: true, points: ['Full multi-section site', 'Forms, menu or catalogue', 'Custom colors & fonts'] },
+        { name: 'Store / Ordering', price: '₹15,000', best: 'Cart & orders', points: ['Cart & quantity controls', 'WhatsApp order list', 'UPI / Razorpay setup guide'] },
+      ],
+    },
+    faq: {
+      eyebrow: 'FAQ',
+      heading: 'Quick answers before we start.',
+      items: [
+        { q: 'How long does it take to go live?', a: 'Most starter and business websites are drafted in 48 hours and published within 3 days of approval.' },
+        { q: 'Will it work cleanly on phones?', a: 'Yes. Every demo is tested at mobile 390px and desktop 1280px before launch.' },
+        { q: 'Can you add English and Tamil text?', a: 'Yes, just like this showcase page, bilingual English / Tanglish / Tamil switches can be included.' },
+      ],
+    },
   },
 
   tanglish: {
@@ -327,6 +355,34 @@ export const TRANSLATIONS = {
       cta: 'WhatsApp-la Message Pannunga',
       copyrightNote: 'D7Web Studio ready panna demo portfolio.',
     },
+    services: {
+      eyebrow: 'Enna Seivom',
+      heading: 'Local business-ku thevaiyana ellaam.',
+      items: [
+        { title: 'Mobile-First Design', desc: 'Customers phone-la zoom pannama prices paathu udane call/message panna mudiyum.' },
+        { title: 'Direct WhatsApp Flows', desc: 'Orders, trial booking, appointment ellaam pre-filled message-a unga WhatsApp-ku varum.' },
+        { title: 'Custom Brand Look', desc: 'Ore template repeat panna maatom — cafe, gym, clinic, store ellaathukum separate design.' },
+      ],
+    },
+    pricing: {
+      eyebrow: 'Sample Pricing',
+      heading: 'Simple one-time packages.',
+      note: 'Sample starting rates dhaan — unga pages & features poruthu final quote varum.',
+      tiers: [
+        { name: 'Starter', price: '₹5,000', best: 'Single-page site', points: ['Mobile-first layout', 'WhatsApp button', 'Timings & details'] },
+        { name: 'Business', price: '₹9,500', best: 'Most Popular', featured: true, points: ['Full multi-section site', 'Forms, menu / catalogue', 'Custom colors & fonts'] },
+        { name: 'Store / Ordering', price: '₹15,000', best: 'Cart & orders', points: ['Cart & qty buttons', 'WhatsApp order list', 'UPI / Razorpay setup'] },
+      ],
+    },
+    faq: {
+      eyebrow: 'FAQ',
+      heading: 'Start pannum munnaadi common doubts.',
+      items: [
+        { q: 'Site live aaga evlo naal aagum?', a: 'Draft 48 hours-la share pannuvom; approval-ku appuram 3 naal-la live aagidum.' },
+        { q: 'Phone-la neat-a work aaguma?', a: 'Kandippa. Ella demo-vum mobile 390px & desktop 1280px check panni launch pannuvom.' },
+        { q: 'English & Tamil rendu language poda mudiyuma?', a: 'Mudiyum — indha home page maari English / Tanglish / Tamil switch add pannalaam.' },
+      ],
+    },
   },
 
   ta: {
@@ -488,6 +544,34 @@ export const TRANSLATIONS = {
       heading: 'உங்கள் கடை அல்லது நிறுவனத்திற்கு நம்பகமான இணையதளம் வேண்டுமா?',
       cta: 'வாட்ஸ்அப்பில் செய்தி அனுப்ப',
       copyrightNote: 'D7Web Studio தயாரித்த மாதிரித் தொகுப்பு.',
+    },
+    services: {
+      eyebrow: 'நாங்கள் செய்வது',
+      heading: 'உள்ளூர் வணிகத்திற்குத் தேவையான அனைத்தும்.',
+      items: [
+        { title: 'மொபைல் முதன்மை வடிவமைப்பு', desc: 'வாடிக்கையாளர்கள் மொபைலில் பெரிதாக்காமலேயே விலைகளையும் விவரங்களையும் எளிதாகப் படிக்கலாம்.' },
+        { title: 'நேரடி வாட்ஸ்அப் வசதி', desc: 'ஆர்டர்கள், முன்பதிவு மற்றும் விசாரணைகள் அனைத்தும் நேரடியாக உங்கள் வாட்ஸ்அப்பிற்கு வரும்.' },
+        { title: 'தனித்துவமான பிராண்ட் தோற்றம்', desc: 'ஒரே மாதிரியான டெம்ப்ளேட் அல்ல — ஒவ்வொரு வணிகத்திற்கும் தனித்த வடிவமைப்பு.' },
+      ],
+    },
+    pricing: {
+      eyebrow: 'மாதிரி கட்டணம்',
+      heading: 'எளிய ஒருமுறை கட்டணத் தொகுப்புகள்.',
+      note: 'இவை மாதிரி தொடக்க விலைகள் — பக்கங்கள் மற்றும் வசதிகளுக்கு ஏற்ப இறுதி கட்டணம் அமையும்.',
+      tiers: [
+        { name: 'Starter', price: '₹5,000', best: 'ஒற்றைப் பக்கத் தளம்', points: ['மொபைல் வடிவமைப்பு', 'வாட்ஸ்அப் பொத்தான்', 'நேரங்கள் & விவரம்'] },
+        { name: 'Business', price: '₹9,500', best: 'மிகவும் பிரபலம்', featured: true, points: ['முழு பகுதி இணையதளம்', 'படிவம் / மெனு / பட்டியல்', 'தனி நிறம் & எழுத்துரு'] },
+        { name: 'Store / Ordering', price: '₹15,000', best: 'கார்ட் & ஆர்டர்', points: ['கார்ட் & எண்ணிக்கை', 'வாட்ஸ்அப் ஆர்டர் பட்டியல்', 'UPI / Razorpay வழிகாட்டல்'] },
+      ],
+    },
+    faq: {
+      eyebrow: 'கேள்விகள்',
+      heading: 'தொடங்குவதற்கு முன் சில பதில்கள்.',
+      items: [
+        { q: 'தளம் வெளியிட எத்தனை நாட்கள் ஆகும்?', a: 'பெரும்பாலான தளங்களின் மாதிரியை 48 மணி நேரத்தில் வழங்கி, ஒப்புதலுக்குப் பிறகு 3 நாட்களில் வெளியிடுவோம்.' },
+        { q: 'மொபைலில் சரியாகத் திறக்குமா?', a: 'ஆம். அனைத்து தளங்களும் 390px மொபைல் மற்றும் 1280px கணினித் திரைகளில் சோதிக்கப்படுகின்றன.' },
+        { q: 'ஆங்கிலம் மற்றும் தமிழ் வசதி கிடைக்குமா?', a: 'ஆம் — இந்த முதன்மைப் பக்கம் போல ஆங்கிலம், தங்கிலீஷ், தமிழ் மொழி மாற்ற வசதி சேர்க்கலாம்.' },
+      ],
     },
   },
 };

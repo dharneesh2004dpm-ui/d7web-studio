@@ -1,7 +1,17 @@
-import { Link } from 'react-router-dom';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ChevronDown } from 'lucide-react';
 import { CONTACT_EMAIL, STUDIO_NAME, WHATSAPP_URL } from '../config/siteConfig';
 import { LANGUAGE_OPTIONS } from '../i18n/translations';
 import { usePreferences } from '../context/PreferencesContext';
+import WebGLBoundary from '../components/WebGLBoundary';
+import { probeWebGLSupport } from '../utils/webglSupport';
+
+gsap.registerPlugin(ScrollTrigger);
+
+const HomeScreensScene = lazy(() => import('../components/three/HomeScreensScene'));
 
 const CARD_THEMES = {
   '/cafe': {
@@ -98,7 +108,38 @@ const CARD_THEMES = {
 
 export default function ShowcasePage() {
   const { language, setLanguage, theme, toggleTheme, t } = usePreferences();
+  const navigate = useNavigate();
   const isTamil = language === 'ta';
+  const isDark = theme === 'dark';
+
+  const heroRef = useRef(null);
+  const [webglState] = useState(() => probeWebGLSupport());
+  const [heroVisible, setHeroVisible] = useState(true);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [hoveredScreen, setHoveredScreen] = useState(null);
+  const [openFaq, setOpenFaq] = useState(0);
+
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+    const io = new IntersectionObserver(
+      ([entry]) => setHeroVisible(entry.isIntersecting),
+      { threshold: 0.05 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const st = ScrollTrigger.create({
+      trigger: heroRef.current,
+      start: 'top top',
+      end: 'bottom top',
+      scrub: 0.5,
+      onUpdate: (self) => setScrollProgress(self.progress),
+    });
+    return () => st.kill();
+  }, []);
 
   return (
     <div className="min-h-screen bg-[#FAF9F6] text-[#1A1A1A] transition-colors duration-200 dark:bg-[#121210] dark:text-[#F4F2EC]">
@@ -178,42 +219,110 @@ export default function ShowcasePage() {
         </div>
       </header>
 
-      {/* Editorial Hero */}
-      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:py-32">
-        <div className="max-w-3xl">
-          <p className="text-[11px] font-medium tracking-[0.18em] text-[#595959] uppercase transition-colors duration-200 dark:text-[#A3A09A]">
-            {t.hero.eyebrow}
-          </p>
+      {/* Signature 3D Hero — 9 Floating Clickable Real Website Screens */}
+      <section
+        ref={heroRef}
+        data-webgl-active={String(webglState.canRender)}
+        className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20"
+      >
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="text-[11px] font-medium tracking-[0.18em] text-[#595959] uppercase transition-colors duration-200 dark:text-[#A3A09A]">
+              {t.hero.eyebrow}
+            </p>
 
-          <h1
-            className={`font-editorial mt-6 font-normal text-[#1A1A1A] transition-colors duration-200 dark:text-[#F4F2EC] ${
-              isTamil
-                ? 'text-[1.9rem] leading-[1.35] sm:text-4xl lg:text-[2.75rem]'
-                : 'text-4xl leading-[1.1] tracking-[-0.025em] sm:text-5xl lg:text-[3.75rem]'
-            }`}
-          >
-            {t.hero.title}
-          </h1>
-
-          <p className="mt-7 max-w-xl text-base leading-[1.78] text-[#595959] transition-colors duration-200 sm:text-[1.0625rem] dark:text-[#A3A09A]">
-            {t.hero.subtitle}
-          </p>
-
-          <div className="mt-10 flex flex-wrap items-center gap-6">
-            <a
-              href="#work"
-              className="inline-block rounded-[2px] bg-[#1E3A2F] px-6 py-3 text-sm font-medium text-[#FAF9F6] transition-colors duration-200 hover:bg-[#152921] dark:bg-[#F4F2EC] dark:text-[#121210] dark:hover:bg-[#E2DFD7]"
+            <h1
+              className={`font-editorial mt-5 font-normal text-[#1A1A1A] transition-colors duration-200 dark:text-[#F4F2EC] ${
+                isTamil
+                  ? 'text-[1.8rem] leading-[1.35] sm:text-4xl'
+                  : 'text-4xl leading-[1.08] tracking-[-0.025em] sm:text-5xl'
+              }`}
             >
-              {t.hero.primaryCta}
-            </a>
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm font-medium text-[#1A1A1A] underline decoration-[#B5B5B5] underline-offset-[6px] transition-colors duration-200 hover:decoration-[#1A1A1A] dark:text-[#F4F2EC] dark:decoration-[#54524C] dark:hover:decoration-[#F4F2EC]"
-            >
-              {t.hero.secondaryCta}
-            </a>
+              {t.hero.title}
+            </h1>
+
+            <p className="mt-5 max-w-lg text-sm leading-[1.78] text-[#595959] transition-colors duration-200 sm:text-base dark:text-[#A3A09A]">
+              {t.hero.subtitle}
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-5">
+              <a
+                href="#work"
+                className="inline-block rounded-[2px] bg-[#1E3A2F] px-6 py-3 text-sm font-medium text-[#FAF9F6] transition-colors duration-200 hover:bg-[#152921] dark:bg-[#F4F2EC] dark:text-[#121210] dark:hover:bg-[#E2DFD7]"
+              >
+                {t.hero.primaryCta}
+              </a>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-medium text-[#1A1A1A] underline decoration-[#B5B5B5] underline-offset-[6px] transition-colors duration-200 hover:decoration-[#1A1A1A] dark:text-[#F4F2EC] dark:decoration-[#54524C] dark:hover:decoration-[#F4F2EC]"
+              >
+                {t.hero.secondaryCta}
+              </a>
+            </div>
+          </div>
+
+          {/* 9 Floating Clickable Real Screenshots */}
+          <div className="relative h-[300px] w-full sm:h-[380px] lg:col-span-7 lg:h-[440px]">
+            {webglState.canRender ? (
+              <WebGLBoundary
+                fallback={
+                  <div className="grid h-full grid-cols-3 gap-2 p-1">
+                    {t.work.demos.map((d) => (
+                      <Link key={d.to} to={d.to} className="overflow-hidden border border-[#E5E5E5] dark:border-[#2A2A26]">
+                        <img src={d.image} alt={d.title} className="h-full w-full object-cover" />
+                      </Link>
+                    ))}
+                  </div>
+                }
+              >
+                <Suspense
+                  fallback={
+                    <div className="grid h-full grid-cols-3 gap-2 p-1 opacity-70">
+                      {t.work.demos.map((d) => (
+                        <div key={d.to} className="overflow-hidden border border-[#E5E5E5] dark:border-[#2A2A26]">
+                          <img src={d.image} alt={d.title} className="h-full w-full object-cover" />
+                        </div>
+                      ))}
+                    </div>
+                  }
+                >
+                  <HomeScreensScene
+                    scrollProgress={scrollProgress}
+                    active={heroVisible}
+                    isDark={isDark}
+                    onNavigate={(route) => navigate(route)}
+                    onHoverChange={setHoveredScreen}
+                  />
+                </Suspense>
+              </WebGLBoundary>
+            ) : (
+              <div className="grid h-full grid-cols-3 gap-2">
+                {t.work.demos.map((d) => (
+                  <Link
+                    key={d.to}
+                    to={d.to}
+                    aria-label={d.title}
+                    className="group overflow-hidden rounded-[2px] border border-[#E5E5E5] bg-white transition-transform duration-200 hover:-translate-y-0.5 dark:border-[#2A2A26] dark:bg-[#1A1A17]"
+                  >
+                    <img
+                      src={d.image}
+                      alt={d.title}
+                      loading="eager"
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </Link>
+                ))}
+              </div>
+            )}
+
+            {/* Hover label chip for 3D floating screens */}
+            {hoveredScreen && (
+              <div className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 rounded-[2px] border border-[#1E3A2F]/30 bg-[#FAF9F6]/95 px-3 py-1 text-xs font-medium whitespace-nowrap text-[#1A1A1A] shadow-sm dark:border-[#4A7C59] dark:bg-[#1A1A17]/95 dark:text-[#F4F2EC]">
+                {hoveredScreen.label} →
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -313,6 +422,40 @@ export default function ShowcasePage() {
         </div>
       </main>
 
+      {/* Services Section */}
+      <section id="services" className="border-t border-[#E5E5E5] bg-[#F4F2EC]/60 py-16 transition-colors duration-200 sm:py-20 dark:border-[#2A2A26] dark:bg-[#161613]">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <p className="text-[11px] font-medium tracking-[0.18em] text-[#595959] uppercase dark:text-[#A3A09A]">
+            {t.services.eyebrow}
+          </p>
+          <h2
+            className={`font-editorial mt-3 font-normal text-[#1A1A1A] dark:text-[#F4F2EC] ${
+              isTamil ? 'text-2xl leading-[1.35]' : 'text-2xl tracking-[-0.015em] sm:text-3xl'
+            }`}
+          >
+            {t.services.heading}
+          </h2>
+          <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
+            {t.services.items.map((item, idx) => (
+              <div
+                key={item.title}
+                className="border-t border-[#1E3A2F]/40 pt-5 dark:border-[#4A7C59]"
+              >
+                <span className="font-mono text-xs text-[#595959] dark:text-[#A3A09A]">
+                  0{idx + 1}
+                </span>
+                <h3 className="font-editorial mt-2 text-lg font-normal text-[#1A1A1A] dark:text-[#F4F2EC]">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#595959] dark:text-[#A3A09A]">
+                  {item.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Process Row (3 columns, top hairline borders, no icons, no boxes) */}
       <section
         id="process"
@@ -354,6 +497,118 @@ export default function ShowcasePage() {
               </p>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Sample Pricing Section */}
+      <section id="pricing" className="border-t border-[#E5E5E5] py-16 transition-colors duration-200 sm:py-20 dark:border-[#2A2A26]">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-[11px] font-medium tracking-[0.18em] text-[#595959] uppercase dark:text-[#A3A09A]">
+                {t.pricing.eyebrow}
+              </p>
+              <h2
+                className={`font-editorial mt-3 font-normal text-[#1A1A1A] dark:text-[#F4F2EC] ${
+                  isTamil ? 'text-2xl leading-[1.35]' : 'text-2xl tracking-[-0.015em] sm:text-3xl'
+                }`}
+              >
+                {t.pricing.heading}
+              </h2>
+            </div>
+            <p className="text-xs text-[#595959] dark:text-[#A3A09A]">
+              {t.pricing.note}
+            </p>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {t.pricing.tiers.map((tier) => (
+              <div
+                key={tier.name}
+                className={`flex flex-col justify-between border p-6 transition-colors duration-200 ${
+                  tier.featured
+                    ? 'border-[#1E3A2F] bg-[#FFFFFF] dark:border-[#4A7C59] dark:bg-[#191916]'
+                    : 'border-[#E5E5E5] bg-[#FFFFFF] dark:border-[#2A2A26] dark:bg-[#151512]'
+                }`}
+              >
+                <div>
+                  <div className="flex items-baseline justify-between gap-2">
+                    <h3 className="font-editorial text-xl font-normal text-[#1A1A1A] dark:text-[#F4F2EC]">
+                      {tier.name}
+                    </h3>
+                    <span className="text-[10px] font-semibold tracking-[0.14em] text-[#1E3A2F] uppercase dark:text-[#7BB58D]">
+                      {tier.best}
+                    </span>
+                  </div>
+                  <p className="font-editorial mt-3 text-3xl text-[#1A1A1A] tabular-nums dark:text-[#F4F2EC]">
+                    {tier.price}
+                  </p>
+                  <ul className="mt-5 space-y-2 border-t border-[#ECEAE4] pt-4 text-sm text-[#595959] dark:border-[#2A2A26] dark:text-[#A3A09A]">
+                    {tier.points.map((pt) => (
+                      <li key={pt}>· {pt}</li>
+                    ))}
+                  </ul>
+                </div>
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`mt-7 block rounded-[2px] py-2.5 text-center text-xs font-medium tracking-[0.12em] uppercase transition-colors ${
+                    tier.featured
+                      ? 'bg-[#1E3A2F] text-[#FAF9F6] hover:bg-[#152921] dark:bg-[#4A7C59] dark:hover:bg-[#3F6B4C]'
+                      : 'border border-[#1A1A1A] text-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-[#FAF9F6] dark:border-[#F4F2EC] dark:text-[#F4F2EC] dark:hover:bg-[#F4F2EC] dark:hover:text-[#121210]'
+                  }`}
+                >
+                  {t.footer.cta}
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section id="faq" className="border-t border-[#E5E5E5] bg-[#F4F2EC]/50 py-16 transition-colors duration-200 dark:border-[#2A2A26] dark:bg-[#161613]">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <p className="text-[11px] font-medium tracking-[0.18em] text-[#595959] uppercase dark:text-[#A3A09A]">
+            {t.faq.eyebrow}
+          </p>
+          <h2
+            className={`font-editorial mt-3 font-normal text-[#1A1A1A] dark:text-[#F4F2EC] ${
+              isTamil ? 'text-2xl leading-[1.35]' : 'text-2xl tracking-[-0.015em] sm:text-3xl'
+            }`}
+          >
+            {t.faq.heading}
+          </h2>
+
+          <div className="mt-8 divide-y divide-[#DFDDD8] border-t border-b border-[#1A1A1A] dark:divide-[#2A2A26] dark:border-[#F4F2EC]">
+            {t.faq.items.map((item, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div key={item.q}>
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                    className="flex w-full cursor-pointer items-center justify-between gap-4 py-4 text-left"
+                  >
+                    <span className="font-editorial text-base text-[#1A1A1A] dark:text-[#F4F2EC]">
+                      {item.q}
+                    </span>
+                    <ChevronDown
+                      className={`h-4 w-4 shrink-0 text-[#1A1A1A] transition-transform duration-200 dark:text-[#F4F2EC] ${
+                        isOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                  {isOpen && (
+                    <p className="pb-4 text-sm leading-relaxed text-[#595959] dark:text-[#A3A09A]">
+                      {item.a}
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 

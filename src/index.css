@@ -83,6 +83,141 @@
   font-family: "Space Grotesk", "Inter", sans-serif;
 }
 
+/* 09 D7 Auto — Precision Automotive Service Center */
+.font-auto-display {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+}
+
+.auto-brushed-metal {
+  background-image:
+    radial-gradient(
+      ellipse 44% 26% at 52% 68%,
+      rgba(202, 68, 53, 0.24) 0%,
+      rgba(166, 52, 41, 0.08) 42%,
+      rgba(9, 12, 16, 0) 72%
+    ),
+    radial-gradient(
+      ellipse 48% 42% at 50% 42%,
+      rgba(218, 228, 242, 0.14) 0%,
+      rgba(9, 12, 16, 0) 68%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.012) 0px,
+      rgba(255, 255, 255, 0.012) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+.auto-grid-overlay {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.auto-job-card-paper {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 47px,
+    rgba(27, 32, 38, 0.045) 47px,
+    rgba(27, 32, 38, 0.045) 48px
+  );
+}
+
+/* 01 D7 Cafe — Cotton paper grain, morning window light, faint coffee-ring */
+.cafe-paper-texture {
+  background-color: #f4efe6;
+  background-image:
+    radial-gradient(rgba(35, 24, 21, 0.032) 1px, transparent 0),
+    radial-gradient(rgba(156, 74, 51, 0.02) 1px, transparent 0);
+  background-size: 22px 22px, 31px 31px;
+  background-position: 0 0, 11px 15px;
+}
+
+.cafe-window-light {
+  background-image:
+    linear-gradient(
+      128deg,
+      rgba(255, 248, 232, 0.72) 0%,
+      rgba(255, 242, 218, 0.25) 38%,
+      rgba(244, 239, 230, 0) 64%
+    ),
+    radial-gradient(
+      ellipse 52% 48% at 72% 44%,
+      rgba(255, 238, 206, 0.55) 0%,
+      rgba(244, 239, 230, 0) 70%
+    );
+}
+
+/* 02 D7 Gym — Dark poured concrete grain & gym rubber mat dimple texture */
+.gym-concrete-bg {
+  background-color: #0c0c0d;
+  background-image:
+    radial-gradient(ellipse 52% 46% at 68% 46%, rgba(217, 154, 78, 0.16) 0%, rgba(12, 12, 13, 0) 68%),
+    radial-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 0),
+    radial-gradient(rgba(217, 154, 78, 0.018) 1px, transparent 0);
+  background-size: 100% 100%, 18px 18px, 29px 29px;
+  background-position: 0 0, 0 0, 9px 11px;
+}
+
+.gym-rubber-tile {
+  background-color: #111113;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+/* 04 D7 Clinic — Calm porcelain surface & soft diffused eucalyptus halo */
+.clinic-porcelain-bg {
+  background-color: #f8fbfa;
+  background-image:
+    radial-gradient(ellipse 58% 48% at 50% 42%, rgba(19, 78, 74, 0.08) 0%, rgba(248, 251, 250, 0) 70%),
+    radial-gradient(circle at 15% 18%, rgba(204, 234, 229, 0.35) 0%, rgba(248, 251, 250, 0) 45%);
+}
+
+/* 03 D7 Academy — Subtle ruled-notebook paper & double gold certificate frame */
+.academy-ruled-paper {
+  background-color: #fbfaf6;
+  background-image:
+    linear-gradient(to bottom, transparent 31px, rgba(15, 34, 61, 0.055) 31px, rgba(15, 34, 61, 0.055) 32px);
+  background-size: 100% 32px;
+}
+
+.academy-cert-border {
+  border: 1px solid #b59451;
+  box-shadow: inset 0 0 0 4px #ffffff, inset 0 0 0 5px rgba(181, 148, 81, 0.55);
+}
+
+/* 05 D7 Interiors — Quiet luxury travertine & architectural line tint */
+.interiors-plan-bg {
+  background-color: #ebe3d8;
+  background-image:
+    linear-gradient(to right, rgba(30, 28, 26, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 28, 26, 0.035) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* 06 D7 Bakery / Store — Warm butter-paper speckle texture */
+.store-butter-paper {
+  background-color: #fffbf4;
+  background-image:
+    radial-gradient(rgba(184, 107, 53, 0.045) 1px, transparent 0),
+    radial-gradient(rgba(59, 36, 24, 0.028) 1px, transparent 0);
+  background-size: 20px 20px, 29px 29px;
+  background-position: 0 0, 10px 14px;
+}
+
+/* 07 D7 Mart — Bright crisp grocery tile pattern */
+.mart-tile-grid {
+  background-color: #f6faf7;
+  background-image:
+    linear-gradient(to right, rgba(27, 94, 58, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(27, 94, 58, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
 /* Subtle custom horizontal scrollbar utility */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
