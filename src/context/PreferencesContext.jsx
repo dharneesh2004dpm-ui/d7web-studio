@@ -19,9 +19,9 @@ export function PreferencesProvider({ children }) {
   const [theme, setTheme] = useState(() => {
     try {
       const saved = localStorage.getItem(STORAGE_THEME_KEY);
-      return saved === 'dark' ? 'dark' : 'light';
+      return saved === 'light' ? 'light' : 'dark';
     } catch {
-      return 'light';
+      return 'dark';
     }
   });
 

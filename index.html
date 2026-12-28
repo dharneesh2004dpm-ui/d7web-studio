@@ -12,7 +12,7 @@
       (function () {
         try {
           var theme = localStorage.getItem('cws_theme');
-          if (theme === 'dark') {
+          if (theme !== 'light') {
             document.documentElement.classList.add('dark');
           }
           var lang = localStorage.getItem('cws_language');

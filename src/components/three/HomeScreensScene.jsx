@@ -76,7 +76,7 @@ function FloatingScreen({ spec, index, isHovered, onHover, onSelect, isDark, scr
     groupRef.current.scale.setScalar(nextS);
   });
 
-  const frameColor = isDark ? (isHovered ? '#e5e2d9' : '#2f2f2b') : (isHovered ? '#1e3a2f' : '#d5d2ca');
+  const frameColor = isDark ? (isHovered ? '#f5c77e' : '#3a3a4a') : (isHovered ? '#1e3a2f' : '#d0cdc4');
 
   return (
     <group
@@ -98,10 +98,16 @@ function FloatingScreen({ spec, index, isHovered, onHover, onSelect, isDark, scr
         onSelect(spec.route);
       }}
     >
-      {/* Crisp razor-thin browser display frame */}
+      {/* Crisp razor-thin browser display frame with subtle specular rim */}
       <mesh position={[0, 0, -0.025]} castShadow>
         <boxGeometry args={[1.66, 1.02, 0.04]} />
-        <meshStandardMaterial color={frameColor} roughness={0.42} metalness={0.28} />
+        <meshStandardMaterial
+          color={frameColor}
+          emissive={isHovered ? (isDark ? '#f5c77e' : '#6d28d9') : '#000000'}
+          emissiveIntensity={isHovered ? 0.35 : 0}
+          roughness={0.32}
+          metalness={0.42}
+        />
       </mesh>
       {/* Actual rendered screenshot surface */}
       <mesh position={[0, 0, 0.002]}>
@@ -140,15 +146,15 @@ function ScreensGalleryRig({ scrollRef, pointerRef, isDark, hovered, onHover, on
       Math.min(1, dt * 4)
     );
 
-    // Responsive fit so ALL 9 screens sit cleanly inside narrow 390px mobile canvas with zero clipping!
-    const targetScale = isMobile ? 0.56 : 1.0;
+    // Responsive fit: ~18% larger & bolder on desktop, zero clipping at 390px mobile!
+    const targetScale = isMobile ? 0.56 : 1.18;
     const currScale = rigRef.current.scale.x;
     const nextScale = THREE.MathUtils.lerp(currScale, targetScale, Math.min(1, dt * 6));
     rigRef.current.scale.setScalar(nextScale);
 
-    const baseZ = isMobile ? 6.65 : 5.45;
-    camera.position.z = THREE.MathUtils.lerp(camera.position.z, baseZ - s * 0.5, Math.min(1, dt * 4));
-    camera.lookAt(0, -0.05, 0);
+    const baseZ = isMobile ? 6.65 : 4.9;
+    camera.position.z = THREE.MathUtils.lerp(camera.position.z, baseZ - s * 0.45, Math.min(1, dt * 4));
+    camera.lookAt(0, -0.04, 0);
   });
 
   return (
@@ -206,16 +212,18 @@ export default function HomeScreensScene({
       className="h-full w-full"
       dpr={[1, 1.5]}
       frameloop={active ? 'always' : 'demand'}
-      camera={{ position: [0, 0.08, 5.45], fov: 40 }}
+      camera={{ position: [0, 0.06, 4.9], fov: 40 }}
       gl={{
         antialias: true,
         alpha: true,
         toneMapping: THREE.ACESFilmicToneMapping,
-        toneMappingExposure: 1.0,
+        toneMappingExposure: 1.05,
       }}
     >
-      <ambientLight intensity={isDark ? 0.65 : 0.95} color="#ffffff" />
-      <directionalLight position={[4, 5, 5]} intensity={1.3} color="#ffffff" />
+      <ambientLight intensity={isDark ? 0.85 : 0.95} color="#ffffff" />
+      <directionalLight position={[4, 5, 5]} intensity={1.55} color="#fff7ea" />
+      <directionalLight position={[-4, 2, 3]} intensity={0.95} color={isDark ? '#8b5cf6' : '#e0f2fe'} />
+      <directionalLight position={[3, -3, 2]} intensity={0.75} color={isDark ? '#38bdf8' : '#fef3c7'} />
 
       <Environment resolution={128} frames={1}>
         <Lightformer form="rect" intensity={1.5} color="#ffffff" position={[0, 4, 4]} scale={[8, 4, 1]} />

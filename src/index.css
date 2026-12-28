@@ -218,6 +218,49 @@
   background-size: 28px 28px;
 }
 
+/* Home — D7Web Studio Magical Aurora & Glassmorphism */
+@keyframes auroraDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: translate3d(2%, -2.5%, 0) scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes homeFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.aurora-drift {
+  animation: auroraDrift 14s ease-in-out infinite;
+}
+
+.aurora-drift-slow {
+  animation: auroraDrift 20s ease-in-out infinite reverse;
+}
+
+.home-fade-up {
+  animation: homeFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-drift,
+  .aurora-drift-slow,
+  .home-fade-up {
+    animation: none;
+  }
+}
+
 /* Subtle custom horizontal scrollbar utility */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
