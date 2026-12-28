@@ -122,7 +122,7 @@ function probeWebGL() {
     saveData ||
     (typeof memory === 'number' && memory <= 1) ||
     (typeof cores === 'number' && cores <= 1);
-  const canRender = (force3D || (!reducedMotion && !weakDevice)) && (webgl2 || webgl);
+  const canRender = (force3D || !weakDevice) && (webgl2 || webgl);
 
   return { canRender, reducedMotion, saveData, memory, cores, webgl2, webgl };
 }

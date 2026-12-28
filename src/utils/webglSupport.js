@@ -30,7 +30,7 @@ export function probeWebGLSupport() {
     (typeof cores === 'number' && cores <= 1);
 
   return {
-    canRender: (force3D || (!reducedMotion && !weakDevice)) && (webgl2 || webgl),
+    canRender: (force3D || !weakDevice) && (webgl2 || webgl),
     reducedMotion,
     saveData,
     memory,
